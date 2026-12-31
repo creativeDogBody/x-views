@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><title>X Views</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f4f7;--paper:white;--ink:#17191d;--dim:#616873;--track:#dbdce1}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1f;--paper:#28292e;--ink:#f9f9fa;--dim:#b8bdc5;--track:#54575f}}
+*{box-sizing:border-box}
+body{font:14px/1.5 "SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);width:310px;padding:18px;margin:0}
+header,label{display:flex;align-items:center;gap:9px;font-weight:600}header{font-size:19px;letter-spacing:-.4px;margin:0 2px 16px}
+section{padding:14px 15px;margin-top:12px;border-radius:18px;background:var(--paper)}
+button{cursor:pointer;background:#006fe8;border:none;border-radius:22px;color:white;width:100%;padding:11px;font:inherit;font-weight:600}
+button:disabled{opacity:.6;cursor:default}
+label{cursor:pointer;justify-content:space-between}
+p{font-size:12px;color:var(--dim);margin:7px 0 0}
+input[type=checkbox]{appearance:none;width:39px;height:24px;border-radius:20px;background:var(--track);margin:0;cursor:pointer}
+input[type=checkbox]:before{content:"";display:block;width:20px;height:20px;background:white;box-shadow:0 1px 4px #0003;border-radius:50%;margin:2px}
+input:checked{background:#26b960}input:checked:before{transform:translateX(15px)}
+#state:empty{display:none}#state{text-align:center;margin:10px 2px 0}
+
+form{margin-top:12px;padding-top:12px;border-top:1px solid var(--track)}
+#url{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);width:100%;padding:10px;border:0;border-radius:11px}
+#submit{margin-top:8px;font-size:13px;padding:8px;background:#168cff18;color:var(--ink);color:light-dark(#0067cc,#6eb6ff)}
+#result{display:block;text-align:center;margin-top:10px;overflow-wrap:anywhere}
+#result:empty{display:none}#result strong{display:block;letter-spacing:-.03em;font-size:29px}
+</style>
+<header><img src="32.png" width="29" alt="">X Views</header>
+<button id="pick">查看当前屏幕的帖子</button>
+<p id="state" role="status"></p>
+<section><label>极简模式<input type="checkbox" id="minimal" role="switch"></label><p>默认在互动栏直接显示浏览量，悬停可看完整数字。开启极简模式后仅通过工具栏查看。</p></section>
+<section><label>允许 FxEmbed 查询<input type="checkbox" id="external" role="switch"></label><p>仅手动查询公开帖子。第三方会收到帖子 ID 和 IP 地址，不附带 Cookie 或正文。</p>
+<form hidden><input id="url" type="url" required aria-label="公开帖子链接" placeholder="粘贴 X 公开帖子链接" autocomplete="off" maxlength="2048">
+<button id="submit">用 FxEmbed 查询</button>
+<output id="result" aria-live="polite"></output></form></section>
+<script src="lookup.js"></script>
+<script src="panel.js"></script>
+</html>

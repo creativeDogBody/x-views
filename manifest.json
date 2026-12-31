@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "X Views · 帖子浏览量",
+  "version": "0.2.2",
+  "description": "在 X 帖子互动栏直接显示浏览量。仅使用页面已加载的数据，悬停查看完整数字。",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "16.png",
+    "32": "32.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "action": {
+    "default_title": "X Views · 查看与设置",
+    "default_popup": "panel.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "js": [
+        "read.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*"
+      ],
+      "js": [
+        "lookup.js",
+        "views.js"
+      ]
+    }
+  ]
+}
